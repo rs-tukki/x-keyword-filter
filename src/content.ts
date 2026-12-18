@@ -6,6 +6,7 @@ let lastHref = "";
 let keywords: string[] = [];
 let scheduled = false;
 
+/** ツイートを非表示にする処理の本体。非表示にする属性を指定してから付与している */
 function injectStyle(): void {
   if (document.getElementById("kwf-style")) return;
   const style = document.createElement("style");
@@ -35,15 +36,18 @@ function getTweetBody(article: Element): string {
   return own?.textContent ?? "";
 }
 
+/** 全ての非表示をリセットする */
 function restoreAll(): void {
   document
     .querySelectorAll(`[${HIDDEN_ATTR}]`)
     .forEach((el) => el.removeAttribute(HIDDEN_ATTR));
 }
 
+/** 更新処理 */
 function update(): void {
   scheduled = false;
 
+  // URLが変わったときにキーワードを再計算する
   if (location.href !== lastHref) {
     lastHref = location.href;
     keywords = resolveKeywords();
@@ -64,6 +68,7 @@ function update(): void {
     });
 }
 
+/** DOMの変化を監視する*/
 function schedule(): void {
   if (scheduled) return;
   scheduled = true;

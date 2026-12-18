@@ -34,10 +34,12 @@ function tokenize(q: string): string[] {
 // https://... はキーワード扱いにするため除外。
 const OPTION_RE = /^[a-z_]+:(?!\/\/)/i;
 
+/** 検索対象とするキーワードを抽出する処理の本体 */
 export function parseQuery(q: string): ParsedQuery {
   const keywords: string[] = [];
   for (const token of tokenize(q)) {
     const outsideQuotes = token.replace(/"[^"]*"/g, "");
+    // OR や()構文は未サポート
     if (token === "OR" || /[()]/.test(outsideQuotes)) {
       return { keywords: [], supported: false };
     }
@@ -49,6 +51,7 @@ export function parseQuery(q: string): ParsedQuery {
   return { keywords, supported: true };
 }
 
+/** キーワードの一致検索 */
 export function matchesAll(text: string, keywords: string[]): boolean {
   const body = normalize(text);
   return keywords.every((k) => body.includes(k));
