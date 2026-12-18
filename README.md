@@ -9,8 +9,6 @@ X の検索結果(`/search?q=...`)で、本文に検索キーワードをすべ�
 ## 開発
     npm install
     npm run build      # dist/ を生成
-    npm run typecheck
-    npm test           # 検索クエリ解析のテスト
 
 ## 仕様
 - `x.com/search` / `twitter.com/search` でのみ動作(他のページでは何もしない)

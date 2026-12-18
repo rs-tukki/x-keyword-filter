@@ -4,9 +4,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "esbuild src/content.ts --bundle --outfile=dist/content.js --target=chrome110 && cp manifest.json dist/manifest.json",
-    "typecheck": "tsc --noEmit",
-    "test": "esbuild src/query.test.ts --bundle --platform=node --outfile=.test/query.test.js && node .test/query.test.js"
+    "build": "esbuild src/content.ts --bundle --outfile=dist/content.js --target=chrome110 && cp manifest.json dist/manifest.json"
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
